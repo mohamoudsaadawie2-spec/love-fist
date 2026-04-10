@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>💙 انتصار</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 320px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  animation: pop 1s ease;
+}
+
+@keyframes pop {
+  from {transform: scale(0.5); opacity: 0;}
+  to {transform: scale(1); opacity: 1;}
+}
+
+h2 {
+  color: #ff4d6d;
+}
+
+button {
+  margin-top: 12px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 10px;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.heart {
+  position: absolute;
+  color: red;
+  animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+  0% {transform: translateY(-10vh);}
+  100% {transform: translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>💙 إلى انتصار</h2>
+  <p id="text">أنا آسف لو زعلتك… انتي غالية عندي جدًا 💕</p>
+  <button onclick="changeMessage()">اضغطي هنا</button>
+</div>
+
+<script>
+let i = 0;
+
+function changeMessage() {
+  const messages = [
+    "انتصار 💙 انتي مش شخص عادي بالنسبة لي",
+    "أنا بحبك وبهمني رضاكي قبل أي حاجة 💖",
+    "مش عايز أشوفك زعلانة تاني 🥺",
+    "ارجعي تاني زي الأول… وحشتيني ✨",
+    "انتصار… انتي أجمل حاجة حصلتلي 💙"
+  ];
+
+  document.getElementById("text").innerHTML = messages[i];
+  i = (i + 1) % messages.length;
+}
+
+// قلوب متحركة
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 200);
+</script>
+
+</body>
+</html>
